@@ -80,8 +80,8 @@ a:hover {
   display: flex;
   justify-content: center;
   gap: 28px;
-  padding: 12px 0px;
-  background: #1a0506;
+  padding: 12px 220px 12px 0; /* O 220px na direita afasta os links da borda */
+  background: #000000;
   border-bottom: 1px solid var(--borda-vinho); /* Devolve a linha vermelha escura */
 }
 .main-nav a {
@@ -240,8 +240,8 @@ figure.secondary-media {
   color: var(--text-principal);
 }
 
-.featured-story h1 a, 
-.featured-story h2 a, 
+.featured-story h1 a,
+.featured-story h2 a,
 .featured-story h3 a {
   font-family: var(--font-serif) !important;
   color: var(--text-principal);
@@ -403,3 +403,642 @@ figure.secondary-media {
   border: 1px solid var(--borda-vinho);
   background: #1a0506;
 }
+
+/* =========================================================
+   Responsividade — telemóveis, tablets e ecrãs pequenos
+   ========================================================= */
+html {
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ecrãs médios / portáteis */
+@media (max-width: 1024px) {
+  .header-inner {
+    padding: 16px 24px;
+  }
+
+  .main-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 12px 24px;
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+    gap: 26px;
+    padding: 26px 24px;
+  }
+
+  .sidebar-right {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .secondary-story {
+    min-width: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* Tablets e telemóveis */
+@media (max-width: 700px) {
+  .header-inner {
+    display: flex;
+    justify-content: center;
+    padding: 16px 18px;
+  }
+
+  .header-spacer {
+    display: none;
+  }
+
+  .logo {
+    font-size: clamp(25px, 7vw, 32px);
+    letter-spacing: 1.5px;
+  }
+
+  .main-nav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 22px;
+    padding: 13px 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav a {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  .trending-bar {
+    gap: 16px;
+    padding: 11px 18px;
+    font-size: 12px;
+  }
+
+  .trending-label {
+    flex: 0 0 auto;
+  }
+
+  .content-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 22px 18px;
+    width: 100%;
+  }
+
+  .sidebar-left,
+  .main-content,
+  .sidebar-right {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sidebar-left {
+    order: 2;
+  }
+
+  .main-content {
+    order: 1;
+  }
+
+  .sidebar-right {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .sidebar-tabs {
+    gap: 20px;
+  }
+
+  .featured-story h1,
+  .featured-story h2,
+  .featured-story h3 {
+    font-size: clamp(23px, 5.8vw, 30px);
+    line-height: 1.22;
+  }
+
+  .deck {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .featured-story p:not(.eyebrow):not(.deck) {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .secondary-story h3 {
+    font-size: 15px;
+  }
+
+  .page-single {
+    width: 100%;
+    padding: 26px 18px;
+  }
+
+  .page-title {
+    font-size: clamp(28px, 7vw, 36px);
+  }
+
+  .review-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .review-thumb {
+    display: block;
+    width: 100%;
+  }
+
+  .review-body h2 {
+    font-size: 21px;
+  }
+
+  .site-footer {
+    padding: 18px;
+  }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 420px) {
+  .header-inner {
+    padding: 14px 12px;
+  }
+
+  .main-nav {
+    gap: 18px;
+    padding: 12px;
+  }
+
+  .trending-bar {
+    padding-inline: 12px;
+  }
+
+  .content-grid {
+    padding: 18px 12px;
+    gap: 24px;
+  }
+
+  .sidebar-right {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-story h1,
+  .featured-story h2,
+  .featured-story h3 {
+    font-size: 24px;
+  }
+
+  .deck {
+    font-size: 15px;
+  }
+
+  .page-single {
+    padding: 22px 12px;
+  }
+
+  .review-body h2 {
+    font-size: 19px;
+  }
+}
+
+
+/* Página Estreias */
+.premieres-page {
+  max-width: 1180px;
+}
+
+.premieres-heading {
+  margin-bottom: 26px;
+}
+
+.premieres-heading .page-subtitle {
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+.premiere-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 22px;
+}
+
+.premiere-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #350c10;
+  border: 1px solid var(--borda-vinho);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.premiere-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-vermelho);
+}
+
+.premiere-poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 0;
+  background: #1a0506;
+}
+
+.premiere-poster img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.premiere-card:hover .premiere-poster img {
+  transform: scale(1.035);
+}
+
+.premiere-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 6px 9px;
+  color: var(--text-principal);
+  background: rgba(26, 5, 6, 0.9);
+  border-left: 2px solid var(--accent-vermelho);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.premiere-info {
+  padding: 16px;
+}
+
+.premiere-date {
+  margin-bottom: 8px;
+  color: var(--accent-vermelho);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.premiere-info h2 {
+  margin-bottom: 9px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.premiere-info p:not(.premiere-date) {
+  min-height: 76px;
+  margin-bottom: 15px;
+  color: var(--text-escuro);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.premiere-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-principal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.premiere-link span {
+  color: var(--accent-vermelho);
+  font-size: 16px;
+}
+
+@media (max-width: 1024px) {
+  .premiere-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .premiere-grid {
+    gap: 18px;
+  }
+
+  .premiere-info {
+    padding: 13px;
+  }
+
+  .premiere-info h2 {
+    font-size: 17px;
+  }
+
+  .premiere-info p:not(.premiere-date) {
+    min-height: 0;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .premiere-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .premiere-card {
+    display: grid;
+    grid-template-columns: minmax(110px, 38%) minmax(0, 1fr);
+  }
+
+  .premiere-poster, .premiere-poster img {
+    height: 100%;
+    min-height: 190px;
+    aspect-ratio: auto;
+  }
+
+  .premiere-poster img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .premiere-tag {
+    left: 7px;
+    bottom: 7px;
+    padding: 5px 6px;
+    font-size: 8px;
+  }
+
+  .premiere-info {
+    padding: 12px;
+  }
+}
+
+/* =====================================================
+   CINEHOUSE — página Estreias (layout refinado)
+   Estilos isolados para não afetar as restantes páginas.
+   ===================================================== */
+.premieres-body {
+  min-height: 100vh;
+  background: var(--bg-vinho, #2b0a0d);
+}
+.premieres-body .header-inner {
+  padding: 22px 24px 18px;
+}
+.premieres-body .main-nav {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 14px 20px;
+}
+.premieres-body .main-nav a {
+  padding: 4px 0 7px;
+  border-bottom: 2px solid transparent;
+}
+.premieres-body .main-nav a.active {
+  color: #fff;
+  border-bottom-color: var(--accent-vermelho, #e63946);
+}
+.premieres-page {
+  width: min(100% - 64px, 1240px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+.premieres-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--borda-vinho, #5c1a1e);
+}
+.premieres-hero .eyebrow {
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.premieres-hero .eyebrow span { color: #8e5559; padding: 0 5px; }
+.premieres-title {
+  margin: 0 0 12px;
+  color: var(--text-principal, #f4f1ea);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+.premieres-intro {
+  max-width: 650px;
+  color: var(--text-escuro, #b0a8a9);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.premieres-count {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  color: #e8c9ca;
+  border: 1px solid #64252a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.premieres-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 30px 0 18px;
+}
+.premieres-section-heading h2 {
+  color: var(--text-principal, #f4f1ea);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 25px;
+}
+.premieres-section-heading span {
+  color: #a77b7e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+.premiere-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+}
+.premieres-body .premiere-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #350e12;
+  border: 1px solid #542027;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.premieres-body .premiere-card:hover {
+  transform: translateY(-5px);
+  border-color: #a3313a;
+  box-shadow: 0 14px 32px rgba(0,0,0,.2);
+}
+.premieres-body .premiere-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #160609;
+  border: 0;
+}
+.premieres-body .premiere-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .35s ease;
+}
+.premieres-body .premiere-poster--wide img {
+  object-fit: contain;
+  background: #160609;
+}
+.premieres-body .premiere-card:hover .premiere-poster img { transform: scale(1.035); }
+.premieres-body .premiere-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 7px 9px;
+  color: #fff;
+  background: rgba(20,5,7,.88);
+  border-left: 2px solid var(--accent-vermelho, #e63946);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.premieres-body .premiere-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 17px 16px 18px;
+}
+.premieres-body .premiere-date {
+  margin: 0 0 9px;
+  color: #e36b73;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .55px;
+  text-transform: uppercase;
+}
+.premieres-body .premiere-date span { padding: 0 3px; color: #956267; }
+.premieres-body .premiere-info h3 {
+  margin: 0 0 10px;
+  color: #f4f1ea;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 20px;
+  line-height: 1.25;
+}
+.premieres-body .premiere-info h3 a { border: 0; }
+.premieres-body .premiere-info h3 a:hover { color: #f18a91; }
+.premieres-body .premiere-description {
+  flex: 1;
+  margin: 0 0 18px;
+  color: #c4b5b6;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.premieres-body .premiere-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  color: #f4f1ea;
+  border-bottom: 1px solid #793038;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .9px;
+  text-transform: uppercase;
+}
+.premieres-body .premiere-link span { color: #f05b66; font-size: 15px; }
+.premieres-body .site-footer { margin-top: 0; }
+
+@media (max-width: 1050px) {
+  .premiere-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .premieres-body .premiere-poster { aspect-ratio: 4 / 3; }
+  .premieres-body .premiere-poster:not(.premiere-poster--wide) img { object-fit: cover; }
+}
+@media (max-width: 640px) {
+  .premieres-body .header-inner { padding: 18px 14px 14px; }
+  .premieres-body .logo { font-size: 26px; }
+  .premieres-body .main-nav { justify-content: flex-start; flex-wrap: nowrap; gap: 22px; padding: 12px 16px; overflow-x: auto; white-space: nowrap; }
+  .premieres-page { width: calc(100% - 32px); padding: 30px 0 42px; }
+  .premieres-hero { display: block; padding-bottom: 20px; }
+  .premieres-title { font-size: 39px; }
+  .premieres-intro { font-size: 13px; line-height: 1.65; }
+  .premieres-count { display: inline-block; margin-top: 16px; font-size: 9px; }
+  .premieres-section-heading { margin: 23px 0 13px; }
+  .premieres-section-heading h2 { font-size: 22px; }
+  .premiere-grid { grid-template-columns: 1fr; gap: 13px; }
+  .premieres-body .premiere-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    min-height: 164px;
+    flex-direction: initial;
+  }
+  .premieres-body .premiere-poster {
+    width: 112px;
+    height: 100%;
+    min-height: 164px;
+    aspect-ratio: auto;
+  }
+  .premieres-body .premiere-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .premieres-body .premiere-poster--wide img { object-fit: contain; }
+  .premieres-body .premiere-tag { left: 6px; bottom: 7px; max-width: calc(100% - 12px); padding: 5px 6px; font-size: 7px; letter-spacing: .3px; }
+  .premieres-body .premiere-info { padding: 13px 12px; }
+  .premieres-body .premiere-date { margin-bottom: 7px; font-size: 8px; letter-spacing: .25px; }
+  .premieres-body .premiere-info h3 { margin-bottom: 7px; font-size: 17px; line-height: 1.2; }
+  .premieres-body .premiere-description { margin-bottom: 10px; font-size: 11px; line-height: 1.45; }
+  .premieres-body .premiere-link { margin-top: auto; font-size: 9px; }
+}
+@media (max-width: 360px) {
+  .premieres-page { width: calc(100% - 24px); }
+  .premieres-body .premiere-card { grid-template-columns: 98px minmax(0, 1fr); min-height: 154px; }
+  .premieres-body .premiere-poster { width: 98px; min-height: 154px; }
+  .premieres-body .premiere-info { padding: 11px 10px; }
+  .premieres-body .premiere-info h3 { font-size: 15px; }
+  .premieres-body .premiere-description { font-size: 10px; }
+}
+
