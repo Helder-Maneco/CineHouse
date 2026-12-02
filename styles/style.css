@@ -78,10 +78,10 @@ a:hover {
 
 .main-nav {
   display: flex;
-  justify-content: right;
+  justify-content: center;
   gap: 28px;
-  padding: 12px 220px 12px 0; /* O 220px na direita afasta os links da borda */
-  background: #000000;
+  padding: 12px 0px;
+  background: #1a0506;
   border-bottom: 1px solid var(--borda-vinho); /* Devolve a linha vermelha escura */
 }
 .main-nav a {
