@@ -1,0 +1,252 @@
+:root {
+  --bg: #2b0a0d;
+  --card: #350e12;
+  --text: #f4f1ea;
+  --muted: #b0a8a9;
+  --line: #5c1a1e;
+  --accent: #e63946;
+  --err: #ff6b78;
+  --ok: #52d18c;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  padding: 24px 16px;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0 0 18px;
+  color: var(--text);
+}
+
+/* Fieldsets */
+fieldset {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  margin: 0 0 18px;
+  padding: 12px 18px 18px;
+}
+
+legend {
+  padding: 0 8px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 0.82rem;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #1a0506;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.28);
+}
+
+input[type=range] {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  accent-color: var(--accent);
+}
+
+input[type=range]:focus {
+  box-shadow: none;
+}
+
+input.bad {
+  border-color: var(--err);
+  border-style: dashed;
+  border-width: 2px;
+}
+
+input.good {
+  border-color: var(--ok);
+  border-style: solid;
+  border-width: 2px;
+  background: #1f080a;
+}
+
+.err {
+  display: block;
+  min-height: 1.1em;
+  color: var(--err);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.err:not(:empty)::before {
+  content: "✕ ";
+}
+
+.salary {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Botão */
+button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  background: #c92a37;
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+/* Troll: ecrã do gato arco-íris */
+#troll {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: #0b2a5b;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+#troll.on {
+  display: flex;
+}
+
+/* estrelas a passar */
+#troll::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+    radial-gradient(3px 3px at 150px 60px, #ffd, transparent),
+    radial-gradient(2px 2px at 40px 170px, #fff, transparent);
+  background-size: 200px 200px;
+  animation: stars 1.2s linear infinite;
+}
+
+@keyframes stars {
+  to { background-position: -200px 0; }
+}
+
+/* gato a saltitar */
+.run {
+  position: relative;
+  display: flex;
+  align-items: center;
+  animation: bob .5s steps(2) infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-8px); }
+}
+
+/* arco-íris */
+.trail {
+  display: flex;
+  flex-direction: column;
+  width: min(40vw, 260px);
+}
+
+.trail i {
+  height: 11px;
+  animation: wave .5s steps(1) infinite;
+}
+
+.trail i:nth-child(odd) {
+  margin-top: 2px;
+}
+
+@keyframes wave {
+  50% { transform: translateY(5px); }
+}
+
+.trail i:nth-child(1) { background: #f00; }
+.trail i:nth-child(2) { background: #f90; }
+.trail i:nth-child(3) { background: #ff0; }
+.trail i:nth-child(4) { background: #3f3; }
+.trail i:nth-child(5) { background: #09f; }
+.trail i:nth-child(6) { background: #63f; }
+
+#troll h2, #troll p, #troll button {
+  position: relative;
+  margin: 0;
+}
+
+#troll h2 {
+  font-size: clamp(1.3rem, 5vw, 2rem);
+}
+
+#troll button {
+  width: auto;
+  padding: 10px 22px;
+  background: #fff;
+  color: #0b2a5b;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+
+#troll button:hover {
+  background: #e6eefc;
+  color: #0b2a5b;
+  box-shadow: none;
+}

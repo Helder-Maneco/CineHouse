@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto — CineHouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-spacer"></div>
+      <a href="index.html" class="logo">CineHouse</a>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-single contact-page">
+    <p class="eyebrow">Fala Connosco</p>
+    <h1 class="page-title">Contacto</h1>
+    <p class="page-subtitle">Envia uma mensagem à equipa do CineHouse ou usa os canais diretos abaixo.</p>
+
+    <div class="contact-layout">
+      <!-- Informações visíveis para o utilizador contactar -->
+      <aside class="contact-info-box" aria-label="Informações de contacto">
+        <h2>Canais da Empresa</h2>
+        <p class="contact-lead">Para dúvidas, sugestões de críticas ou parcerias, fala diretamente connosco:</p>
+
+        <ul class="contact-details">
+          <li>
+            <strong>E-mail:</strong>
+            <a href="mailto:Marvin@cinehouse.com">Marvin@cinehouse.com</a>
+          </li>
+          <li>
+            <strong>Telefone:</strong>
+            <span>+244 923 444 302</span>
+          </li>
+          <li>
+            <strong>Localização:</strong>
+            <span>Camama, 35 — Manga</span>
+          </li>
+          <li>
+            <strong>Horário de atendimento:</strong>
+            <span>Seg. a Sex., das 09:00 às 18:00</span>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Formulário de contacto -->
+      <section class="contact-form-box" aria-label="Formulário de contacto">
+        <h2>Envia a tua mensagem</h2>
+        <form id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="cName">Nome:</label>
+            <input id="cName" name="name" type="text" placeholder="O teu nome">
+            <span class="err" id="errName"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="cEmail">E-mail:</label>
+            <input id="cEmail" name="email" type="email" placeholder="nome@exemplo.com">
+            <span class="err" id="errEmail"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="cSubject">Assunto:</label>
+            <input id="cSubject" name="subject" type="text" placeholder="Ex.: Sugestão de filme ou dúvida">
+            <span class="err" id="errSubject"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="cMessage">Mensagem:</label>
+            <textarea id="cMessage" name="message" rows="5" placeholder="Escreve aqui a tua mensagem..."></textarea>
+            <span class="err" id="errMessage"></span>
+          </div>
+
+          <button type="submit" class="btn-submit-contact">Enviar mensagem</button>
+          <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 CineHouse</p>
+  </footer>
+
+  <script src="conct.js" ></script>
+</body>
+</html>

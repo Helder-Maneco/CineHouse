@@ -6,7 +6,7 @@
   <title>CineHouse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../styles/style.css">
 </head>
@@ -16,10 +16,14 @@
     <div class="header-inner">
       <div class="header-spacer"></div>
       <a href="index.html" class="logo">CineHouse</a>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">Entrar</a>
+      </div>
     </div>
     <nav class="main-nav">
       <a href="estreias.html">Estreias</a>
       <a href="criticas.html">Críticas</a>
+      <a href="contacto.html">Contacto</a>
       <a href="#">Trailers</a>
       <a href="#">Séries</a>
       <a href="#">Listas</a>
@@ -98,16 +102,15 @@
     </div>
 
     <!-- Artigos da Direita -->
-
-  <aside class="sidebar-right">
-    <div class="secondary-story">
+    <aside class="sidebar-right">
+      <div class="secondary-story">
         <figure class="secondary-media">
-            <img src="../cartazes/O sorveteiro.jpg" alt="Cartaz do filme Terror em Silent Hill: Regresso para o Inferno">
-            <figcaption class="media-caption">Davis Films, The Electric Shadow Company</figcaption>
+          <img src="../cartazes/O sorveteiro.jpg" alt="Cartaz do filme Terror em Silent Hill: Regresso para o Inferno">
+          <figcaption class="media-caption">Davis Films, The Electric Shadow Company</figcaption>
         </figure>
         <p class="category">Terror/Comedia</p>
-        <h3><a href="../noticias/O sorveteiro.html">O Sorveteiro:  Entra na Lista de Piores de 2026</a></h3>
-    </div>
+        <h3><a href="../noticias/O sorveteiro.html">O Sorveteiro: Entra na Lista de Piores de 2026</a></h3>
+      </div>
       <div class="secondary-story">
         <figure class="secondary-media">
           <div class="secondary-image-placeholder"></div>
@@ -121,9 +124,12 @@
 
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 CineHouse</p>
+<footer class="site-footer">
+    <p>© 2026 CineHouse</p>
   </footer>
 
+  <section class="contact-strip" aria-label="Contacto">
+    <p>Fale com a equipa CineHouse: <a href="mailto:contacto@cinehouse.pt">Marvim@cinehouse.com</a></p>
+  </section>
 </body>
 </html>
