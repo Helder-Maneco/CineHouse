@@ -55,6 +55,12 @@ a:hover {
   justify-content: flex-end;
 }
 
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
 .logo {
   font-family: var(--font-logo) !important;
   font-size: 32px;
@@ -74,6 +80,25 @@ a:hover {
   font-weight: bold;
   cursor: pointer;
   border-radius: 2px;
+}
+
+.btn-login {
+  background: var(--accent-vermelho);
+  color: var(--text-principal);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 8px 18px;
+  border-radius: 2px;
+  border-bottom: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-login:hover {
+  background: #c92a37;
+  border-bottom: none;
 }
 
 .main-nav {
@@ -460,12 +485,18 @@ img {
 @media (max-width: 700px) {
   .header-inner {
     display: flex;
-    justify-content: center;
-    padding: 16px 18px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
   }
 
   .header-spacer {
     display: none;
+  }
+
+  .btn-login {
+    padding: 6px 12px;
+    font-size: 11px;
   }
 
   .logo {
@@ -625,7 +656,6 @@ img {
     font-size: 19px;
   }
 }
-
 
 /* Página Estreias */
 .premieres-page {
@@ -1041,4 +1071,3 @@ img {
   .premieres-body .premiere-info h3 { font-size: 15px; }
   .premieres-body .premiere-description { font-size: 10px; }
 }
-
